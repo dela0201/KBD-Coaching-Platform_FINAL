@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>KBD | Participants</title>
+
+    <link
+    rel="icon"
+    type="image/png"
+    href="/images/favicon.png?v=2"
+>
+
+    <link
+        rel="stylesheet"
+        href="../CSS/style.css"
+    >
+    <link rel="stylesheet" href="/CSS/footer.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a
+                href="dashboard.html"
+                class="brand"
+                aria-label="KBD Dashboard"
+            >
+                <img
+                    src="../images/kbd-logo.png"
+                    alt="KBD"
+                    class="brand-logo"
+                >
+            </a>
+
+            <nav
+                class="navigation"
+                aria-label="Main navigation"
+            >
+                <a
+                    href="dashboard.html"
+                    class="nav-item"
+                >
+                    Dashboard
+                </a>
+
+                <a
+                    href="programmes.html"
+                    class="nav-item"
+                >
+                    Programmes
+                </a>
+
+                <a
+                    href="sessions.html"
+                    class="nav-item"
+                >
+                    Sessions
+                </a>
+
+                <a
+                    href="participants.html"
+                    class="nav-item active"
+                    aria-current="page"
+                >
+                    Participants
+                </a>
+
+                <a
+                    href="actions.html"
+                    class="nav-item"
+                >
+                    Actions
+                </a>
+
+                <a
+                    href="assessments.html"
+                    class="nav-item"
+                >
+                    Assessments
+                </a>
+
+                <a
+                    href="materials.html"
+                    class="nav-item"
+                >
+                    Learning Materials
+                </a>
+
+                <a
+                    href="reports.html"
+                    class="nav-item"
+                >
+                    Reports
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="settings.html"
+                    class="nav-item"
+                >
+                    Settings
+                </a>
+
+                <a
+                    href="#"
+                    class="nav-item"
+                    data-action="logout"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">
+                        KBD COACHING PLATFORM
+                    </p>
+
+                    <h1>
+                        Participants
+                    </h1>
+                </div>
+
+                <div class="user-area">
+
+                    <div
+                        class="user-avatar"
+                        aria-hidden="true"
+                    >
+                        D
+                    </div>
+
+                    <div>
+                        <strong>
+                            Dela
+                        </strong>
+
+                        <span>
+                            Coach
+                        </span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="dashboard">
+
+                <!-- INTRODUCTION -->
+
+                <div class="welcome">
+
+                    <p class="eyebrow">
+                        CLIENT MANAGEMENT
+                    </p>
+
+                    <h2>
+                        Your Participants
+                    </h2>
+
+                    <p>
+                        View participants assigned to your
+                        coaching programmes and access
+                        their coaching information.
+                    </p>
+
+                </div>
+
+                <!-- PARTICIPANT FORM -->
+
+                <div
+                    id="participant-form-panel"
+                    class="panel hidden"
+                    data-roles="Admin, Coach"
+                >
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                ADD PARTICIPANT
+                            </p>
+
+                            <h3>
+                                New Participant Account
+                            </h3>
+                        </div>
+
+                        <button
+                            id="close-participant-form"
+                            class="secondary-button"
+                            type="button"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                    <form id="participant-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="participant-first-name">
+                                    First name
+                                </label>
+
+                                <input
+                                    id="participant-first-name"
+                                    name="FirstName"
+                                    type="text"
+                                    autocomplete="given-name"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="participant-last-name">
+                                    Last name
+                                </label>
+
+                                <input
+                                    id="participant-last-name"
+                                    name="LastName"
+                                    type="text"
+                                    autocomplete="family-name"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="participant-email">
+                                    Email address
+                                </label>
+
+                                <input
+                                    id="participant-email"
+                                    name="Email"
+                                    type="email"
+                                    autocomplete="email"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="participant-password">
+                                    Temporary password
+                                </label>
+
+                                <input
+                                    id="participant-password"
+                                    name="Password"
+                                    type="password"
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    required
+                                >
+
+                                <small class="form-help">
+                                    Use at least 8 characters.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="participant-form-message"
+                            class="form-message"
+                            aria-live="polite"
+                        ></div>
+
+                        <button
+                            class="primary-button"
+                            type="submit"
+                        >
+                            Create Participant
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- PARTICIPANT DIRECTORY -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                PARTICIPANT DIRECTORY
+                            </p>
+
+                            <h3>
+                                Assigned Participants
+                            </h3>
+                        </div>
+
+                        <button
+                            id="show-participant-form"
+                            class="primary-button"
+                            type="button"
+                            data-roles="Admin, Coach"
+                        >
+                            + New Participant
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="participants-container"
+                        class="participants-container"
+                        aria-live="polite"
+                    >
+                        <p>
+                            Loading participants...
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/terms-guard.js"></script>
+<script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/participants.js"></script>
+
+    <script src="/js/footer.js" defer></script>
+</body>
+
+</html>

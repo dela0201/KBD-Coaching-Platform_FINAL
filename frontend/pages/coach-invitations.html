@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>KBD | Coach Invitations</title>
+
+<link
+    rel="icon"
+    type="image/png"
+    href="/images/favicon.png?v=2"
+>
+
+    <link
+        rel="stylesheet"
+        href="../CSS/style.css"
+    >
+
+    <link rel="stylesheet" href="/CSS/footer.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a
+                href="dashboard.html"
+                class="brand"
+                aria-label="KBD Dashboard"
+            >
+
+                <img
+                    src="../images/kbd-logo.png"
+                    alt="KBD"
+                    class="brand-logo"
+                >
+
+            </a>
+
+
+            <nav class="navigation">
+
+                <a
+                    href="dashboard.html"
+                    class="nav-item"
+                >
+                    Dashboard
+                </a>
+
+                <a
+                    href="programmes.html"
+                    class="nav-item"
+                >
+                    Programmes
+                </a>
+
+                <a
+                    href="sessions.html"
+                    class="nav-item"
+                >
+                    Sessions
+                </a>
+
+                <a
+                    href="participants.html"
+                    class="nav-item"
+                >
+                    Participants
+                </a>
+
+                <a
+                    href="actions.html"
+                    class="nav-item"
+                >
+                    Actions
+                </a>
+
+                <a
+                    href="assessments.html"
+                    class="nav-item"
+                >
+                    Assessments
+                </a>
+
+                <a
+                    href="materials.html"
+                    class="nav-item"
+                >
+                    Learning Materials
+                </a>
+
+                <a
+                    href="reports.html"
+                    class="nav-item"
+                >
+                    Reports
+                </a>
+
+                <a
+                    href="coach-invitations.html"
+                    class="nav-item active"
+                    data-roles="Admin"
+                >
+                    Coach Invitations
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="settings.html"
+                    class="nav-item"
+                >
+                    Settings
+                </a>
+
+                <a
+                    href="#"
+                    class="nav-item"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+
+                    <p class="eyebrow">
+                        KBD COACHING PLATFORM
+                    </p>
+
+                    <h1>
+                        Coach Invitations
+                    </h1>
+
+                </div>
+
+
+                <div class="user-area">
+
+                    <div class="user-avatar">
+                        K
+                    </div>
+
+                    <div>
+
+                        <strong>
+                            Administrator
+                        </strong>
+
+                        <span>
+                            Admin
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <section
+                class="dashboard"
+                data-roles="Admin"
+            >
+
+                <div class="welcome">
+
+                    <p class="eyebrow">
+                        COACH ACCESS
+                    </p>
+
+                    <h2>
+                        Invite a Coach
+                    </h2>
+
+                    <p>
+                        Create a secure, single-use invitation
+                        for an approved Coach. The invitation
+                        expires after 48 hours.
+                    </p>
+
+                </div>
+
+                <div class="panel">
+    <div class="panel-header">
+        <div>
+            <p class="eyebrow">COACH APPLICATIONS</p>
+            <h3>Pending Coach Requests</h3>
+        </div>
+
+        <button
+            id="refresh-coach-requests"
+            class="secondary-button"
+            type="button"
+        >
+            Refresh
+        </button>
+    </div>
+
+    <div
+        id="coach-request-result"
+        class="form-message"
+        aria-live="polite"
+    ></div>
+
+    <div
+    id="coach-activation-result"
+    class="coach-activation-result"
+    hidden
+>
+    <label for="coach-activation-url">
+        Coach activation link
+    </label>
+
+    <div class="coach-activation-copy">
+        <input
+            id="coach-activation-url"
+            type="text"
+            readonly
+        >
+
+        <button
+            id="copy-coach-activation-url"
+            class="secondary-button"
+            type="button"
+        >
+            Copy Link
+        </button>
+    </div>
+
+    <small>
+        Send this secure link only to the approved Coach applicant.
+    </small>
+</div>
+
+    <div
+        id="coach-requests-container"
+        class="coach-requests-container"
+    >
+        <p>Loading Coach requests...</p>
+    </div>
+</div>
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                NEW INVITATION
+                            </p>
+
+                            <h3>
+                                Coach details
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <form id="coach-invitation-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="invitation-email">
+                                    Coach email address
+                                </label>
+
+                                <input
+                                    id="invitation-email"
+                                    name="Email"
+                                    type="email"
+                                    autocomplete="email"
+                                    autocapitalize="none"
+                                    spellcheck="false"
+                                    maxlength="254"
+                                    required
+                                >
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label for="invitation-organisation">
+                                    Organisation (optional)
+                                </label>
+
+                                <select
+                                    id="invitation-organisation"
+                                    name="OrganisationID"
+                                    aria-describedby="invitation-organisation-state"
+                                >
+
+                                    <option value="">
+                                        No organisation
+                                    </option>
+
+                                </select>
+
+                                <small id="invitation-organisation-state" aria-live="polite">
+                                    Loading organisations…
+                                </small>
+
+                            </div>
+
+                        </div>
+
+
+                        <div
+                            id="coach-invitation-message"
+                            class="form-message"
+                            aria-live="polite"
+                        ></div>
+
+
+                        <button
+                            id="create-coach-invitation"
+                            class="primary-button"
+                            type="submit"
+                        >
+                            Create Invitation
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <div
+                    id="coach-invitation-result"
+                    class="panel"
+                    hidden
+                >
+
+                <div class="panel">
+
+    <div class="panel-header">
+
+        <div>
+
+            <p class="eyebrow">
+                INVITATION HISTORY
+            </p>
+
+            <h3>
+                Coach Invitations
+            </h3>
+
+        </div>
+
+
+        <button
+            id="refresh-coach-invitations"
+            class="secondary-button"
+            type="button"
+        >
+            Refresh
+        </button>
+
+    </div>
+
+
+    <div
+        id="coach-invitations-container"
+        class="actions-container"
+    >
+
+        <p>
+            Loading Coach invitations...
+        </p>
+
+    </div>
+
+</div>
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <p class="eyebrow">
+                                INVITATION READY
+                            </p>
+
+                            <h3>
+                                Activation link
+                            </h3>
+
+                        </div>
+
+                    </div>
+
+
+                    <p>
+                        Send this private link only to the
+                        approved Coach. It can be used once
+                        and expires after 48 hours.
+                    </p>
+
+
+                    <div class="form-group">
+
+                        <label for="coach-activation-link">
+                            Coach activation link
+                        </label>
+
+                        <input
+                            id="coach-activation-link"
+                            type="text"
+                            readonly
+                        >
+
+                    </div>
+
+
+                    <button
+                        id="copy-coach-activation-link"
+                        class="secondary-button"
+                        type="button"
+                    >
+                        Copy Link
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="../js/terms-guard.js"></script>
+<script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/coach-invitations.js?v=20261113"></script>
+
+    <script src="/js/footer.js" defer></script>
+</body>
+
+</html>

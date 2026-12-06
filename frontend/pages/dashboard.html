@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>KBD | Dashboard</title>
+
+    <link
+    rel="icon"
+    type="image/png"
+    href="/images/favicon.png?v=2"
+>
+
+    <link
+        rel="stylesheet"
+        href="../CSS/style.css"
+    >
+    <link rel="stylesheet" href="/CSS/footer.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a
+                href="dashboard.html"
+                class="brand"
+                aria-label="KBD Dashboard"
+            >
+                <img
+                    src="../images/kbd-logo.png"
+                    alt="KBD logo"
+                    class="brand-logo"
+                >
+            </a>
+
+            <nav
+                class="navigation"
+                aria-label="Main navigation"
+            >
+                <a
+                    href="dashboard.html"
+                    class="nav-item active"
+                    aria-current="page"
+                >
+                    Dashboard
+                </a>
+
+                <a
+                    href="programmes.html"
+                    class="nav-item"
+                >
+                    Programmes
+                </a>
+
+                <a
+                    href="sessions.html"
+                    class="nav-item"
+                >
+                    Sessions
+                </a>
+
+                <a
+                    href="participants.html"
+                    class="nav-item"
+                >
+                    Participants
+                </a>
+
+                <a
+    href="password-requests.html"
+    class="nav-item"
+    data-roles="Admin, Coach"
+    hidden
+>
+    Password Requests
+</a>
+
+                <a
+                    href="actions.html"
+                    class="nav-item"
+                >
+                    Actions
+                </a>
+
+                <a
+                    href="assessments.html"
+                    class="nav-item"
+                >
+                    Assessments
+                </a>
+
+                <a
+                    href="materials.html"
+                    class="nav-item"
+                >
+                    Learning Materials
+                </a>
+
+                <a
+                    href="reports.html"
+                    class="nav-item"
+                >
+                    Reports
+                </a>
+
+                <a
+    href="coach-invitations.html"
+    class="nav-item"
+    data-roles="Admin"
+>
+    Coach Invitations
+</a>
+
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="settings.html"
+                    class="nav-item"
+                >
+                    Settings
+                </a>
+
+                <a
+                    href="#"
+                    class="nav-item"
+                    data-action="logout"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">
+                        KBD COACHING PLATFORM
+                    </p>
+
+                    <h1 id="dashboard-title">Dashboard</h1>
+                </div>
+
+                <div class="user-area">
+
+                    <div
+                        class="user-avatar"
+                        aria-hidden="true"
+                    >
+                        K
+                    </div>
+
+                    <div>
+                        <strong>Loading...</strong>
+                        <span>User</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="dashboard">
+
+                <!-- WELCOME -->
+
+                <div class="welcome">
+
+                    <div>
+                        <p class="eyebrow">
+                            WELCOME BACK
+                        </p>
+
+                        <h2>
+                            Welcome to your KBD dashboard.
+                        </h2>
+
+                        <p>
+                            Here is an overview of your
+                            coaching programmes and upcoming
+                            activities.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- STATISTICS -->
+
+                <div id="dashboard-state"></div>
+
+                <div class="stats-grid" aria-live="polite">
+
+                    <div class="stat-card">
+
+                        <span class="stat-label">
+                            Active Programmes
+                        </span>
+
+                        <strong id="dashboard-programmes-count" class="stat-number">…</strong>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span class="stat-label">
+                            Participants
+                        </span>
+
+                        <strong id="dashboard-participants-count" class="stat-number">…</strong>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span class="stat-label">
+                            Upcoming Sessions
+                        </span>
+
+                        <strong id="dashboard-sessions-count" class="stat-number">…</strong>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span class="stat-label">
+                            Outstanding Actions
+                        </span>
+
+                        <strong id="dashboard-actions-count" class="stat-number">…</strong>
+
+                    </div>
+
+                </div>
+
+                <!-- SESSIONS AND PROGRESS -->
+
+                <div class="content-grid">
+
+                    <!-- UPCOMING SESSIONS -->
+
+                    <div
+                        id="dashboard-sessions-panel"
+                        class="panel"
+                    >
+
+                        <div class="panel-header">
+
+                            <div>
+                                <p class="eyebrow">
+                                    SCHEDULE
+                                </p>
+
+                                <h3>
+                                    Upcoming Sessions
+                                </h3>
+                            </div>
+
+                            <a href="sessions.html">
+                                View all
+                            </a>
+
+                        </div>
+
+                        <div
+                            class="session-list"
+                            aria-live="polite"
+                        >
+                            <!-- Sessions are loaded by app.js -->
+                        </div>
+
+                    </div>
+
+                    <!-- PROGRAMME PROGRESS -->
+
+                    <div
+                        id="dashboard-progress-panel"
+                        class="panel"
+                    >
+
+                        <div class="panel-header">
+
+                            <div>
+                                <p class="eyebrow">
+                                    PROGRESS
+                                </p>
+
+                                <h3>
+                                    Programme Progress
+                                </h3>
+                            </div>
+
+                            <a
+                                href="reports.html#programme-progress"
+                                data-roles="Admin, Coach, Corporate"
+                                hidden
+                            >
+                                View programme progress
+                            </a>
+
+                        </div>
+
+                        <!-- Progress is loaded by app.js -->
+
+                    </div>
+
+                </div>
+
+                <!-- OUTSTANDING ACTIONS -->
+
+                <div
+                    id="dashboard-actions-panel"
+                    class="panel"
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                FOLLOW UP
+                            </p>
+
+                            <h3>
+                                Outstanding Actions
+                            </h3>
+                        </div>
+
+                        <a href="actions.html">
+                            View all
+                        </a>
+
+                    </div>
+
+                    <!-- Actions are loaded by app.js -->
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- SHARED SCRIPTS MUST LOAD FIRST -->
+
+    <script src="../js/terms-guard.js"></script>
+<script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/app.js"></script>
+
+    <script src="/js/footer.js" defer></script>
+</body>
+
+</html>

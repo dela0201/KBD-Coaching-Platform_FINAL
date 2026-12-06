@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>KBD | Access Denied</title>
+
+    <link
+    rel="icon"
+    type="image/png"
+    href="/images/favicon.png?v=2"
+>
+
+    <link
+        rel="stylesheet"
+        href="../CSS/style.css"
+    >
+    <link rel="stylesheet" href="/CSS/footer.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a
+                href="dashboard.html"
+                class="brand"
+                aria-label="KBD Dashboard"
+            >
+                <img
+                    src="../images/kbd-logo.png"
+                    alt="KBD"
+                    class="brand-logo"
+                >
+            </a>
+
+            <nav
+                class="navigation"
+                aria-label="Main navigation"
+            >
+                <a
+                    href="dashboard.html"
+                    class="nav-item"
+                >
+                    Dashboard
+                </a>
+
+                <a
+                    href="programmes.html"
+                    class="nav-item"
+                >
+                    Programmes
+                </a>
+
+                <a
+                    href="sessions.html"
+                    class="nav-item"
+                >
+                    Sessions
+                </a>
+
+                <a
+                    href="participants.html"
+                    class="nav-item"
+                >
+                    Participants
+                </a>
+
+<a
+    href="password-requests.html"
+    class="nav-item"
+    data-roles="Admin, Coach"
+    hidden
+>
+    Password Requests
+</a>
+
+                <a
+                    href="actions.html"
+                    class="nav-item"
+                >
+                    Actions
+                </a>
+
+                <a
+                    href="assessments.html"
+                    class="nav-item"
+                >
+                    Assessments
+                </a>
+
+                <a
+                    href="materials.html"
+                    class="nav-item"
+                >
+                    Learning Materials
+                </a>
+
+                <a
+                    href="reports.html"
+                    class="nav-item"
+                >
+                    Reports
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="settings.html"
+                    class="nav-item"
+                >
+                    Settings
+                </a>
+
+                <a
+                    href="#"
+                    class="nav-item"
+                    data-action="logout"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">
+                        KBD COACHING PLATFORM
+                    </p>
+
+                    <h1>
+                        Access Denied
+                    </h1>
+                </div>
+
+                <div class="user-area">
+
+                    <div
+                        class="user-avatar"
+                        aria-hidden="true"
+                    >
+                        K
+                    </div>
+
+                    <div>
+                        <strong>
+                            User
+                        </strong>
+
+                        <span>
+                            Account
+                        </span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="dashboard">
+
+                <div class="panel access-denied-panel">
+
+                    <div
+                        class="access-denied-icon"
+                        aria-hidden="true"
+                    >
+                        !
+                    </div>
+
+                    <p class="eyebrow">
+                        PERMISSION REQUIRED
+                    </p>
+
+                    <h2>
+                        You cannot access this page
+                    </h2>
+
+                    <p>
+                        Your account does not have permission
+                        to view this section of the KBD
+                        Coaching Platform.
+                    </p>
+
+                    <a
+                        href="dashboard.html"
+                        class="primary-button"
+                    >
+                        Return to Dashboard
+                    </a>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/terms-guard.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/ui.js"></script>
+<script src="../js/temporary-password-change.js"></script>
+
+    <script src="/js/footer.js" defer></script>
+</body>
+
+</html>

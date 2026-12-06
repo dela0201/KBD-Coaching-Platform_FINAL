@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>KBD | Reports</title>
+
+    <link
+    rel="icon"
+    type="image/png"
+    href="/images/favicon.png?v=2"
+>
+
+    <link
+        rel="stylesheet"
+        href="../CSS/style.css"
+    >
+    <link rel="stylesheet" href="/CSS/footer.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a
+                href="dashboard.html"
+                class="brand"
+                aria-label="KBD Dashboard"
+            >
+                <img
+                    src="../images/kbd-logo.png"
+                    alt="KBD"
+                    class="brand-logo"
+                >
+            </a>
+
+            <nav
+                class="navigation"
+                aria-label="Main navigation"
+            >
+                <a
+                    href="dashboard.html"
+                    class="nav-item"
+                >
+                    Dashboard
+                </a>
+
+                <a
+                    href="programmes.html"
+                    class="nav-item"
+                >
+                    Programmes
+                </a>
+
+                <a
+                    href="sessions.html"
+                    class="nav-item"
+                >
+                    Sessions
+                </a>
+
+                <a
+                    href="participants.html"
+                    class="nav-item"
+                >
+                    Participants
+                </a>
+
+<a
+    href="password-requests.html"
+    class="nav-item"
+    data-roles="Admin, Coach"
+    hidden
+>
+    Password Requests
+</a>
+
+                <a
+                    href="actions.html"
+                    class="nav-item"
+                >
+                    Actions
+                </a>
+
+                <a
+                    href="assessments.html"
+                    class="nav-item"
+                >
+                    Assessments
+                </a>
+
+                <a
+                    href="materials.html"
+                    class="nav-item"
+                >
+                    Learning Materials
+                </a>
+
+                <a
+                    href="reports.html"
+                    class="nav-item active"
+                    aria-current="page"
+                >
+                    Reports
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="settings.html"
+                    class="nav-item"
+                >
+                    Settings
+                </a>
+
+                <a
+                    href="#"
+                    class="nav-item"
+                    data-action="logout"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">
+                        KBD COACHING PLATFORM
+                    </p>
+
+                    <h1>
+                        Reports
+                    </h1>
+                </div>
+
+                <div class="user-area">
+
+                    <div
+                        class="user-avatar"
+                        aria-hidden="true"
+                    >
+                        D
+                    </div>
+
+                    <div>
+                        <strong>
+                            Dela
+                        </strong>
+
+                        <span>
+                            Coach
+                        </span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="dashboard">
+
+                <!-- INTRODUCTION -->
+
+                <div class="welcome">
+
+                    <p class="eyebrow">
+                        RESULTS WITH EVIDENCE
+                    </p>
+
+                    <h2>
+                        Programme Performance
+                    </h2>
+
+                    <p>
+                        Review participation, execution,
+                        progress and measurable coaching
+                        outcomes.
+                    </p>
+
+                </div>
+
+                <!-- LOADING AND ERROR STATE -->
+
+                <div
+                    id="reports-state"
+                    aria-live="polite"
+                >
+                    <p>
+                        Preparing reports...
+                    </p>
+                </div>
+
+                <!-- SUMMARY CARDS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+
+                        <span class="stat-label">
+                            Active Programmes
+                        </span>
+
+                        <strong
+                            id="report-programmes"
+                            class="stat-number"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span class="stat-label">
+                            Participants
+                        </span>
+
+                        <strong
+                            id="report-participants"
+                            class="stat-number"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span class="stat-label">
+                            Average Progress
+                        </span>
+
+                        <strong
+                            id="report-average-progress"
+                            class="stat-number"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="stat-card">
+
+                        <span class="stat-label">
+                            Completed Actions
+                        </span>
+
+                        <strong
+                            id="report-completed-actions"
+                            class="stat-number"
+                        >
+                            —
+                        </strong>
+
+                    </div>
+
+                </div>
+
+                <!-- PERFORMANCE SUMMARY -->
+
+                <div class="content-grid">
+
+                    <!-- ACTION COMPLETION -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <p class="eyebrow">
+                                    EXECUTION
+                                </p>
+
+                                <h3>
+                                    Action Completion
+                                </h3>
+                            </div>
+
+                        </div>
+
+                        <div class="report-metric">
+
+                            <div class="report-metric-heading">
+
+                                <span>
+                                    Completion rate
+                                </span>
+
+                                <strong id="action-rate">
+                                    —
+                                </strong>
+
+                            </div>
+
+                            <div class="report-progress-bar">
+
+                                <div
+                                    id="action-rate-bar"
+                                    class="report-progress-fill"
+                                    role="progressbar"
+                                    aria-label="Action completion rate"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    aria-valuenow="0"
+                                    style="width: 0%"
+                                ></div>
+
+                            </div>
+
+                            <div class="report-breakdown">
+
+                                <span>
+                                    <strong id="total-actions">
+                                        —
+                                    </strong>
+
+                                    Total
+                                </span>
+
+                                <span>
+                                    <strong id="completed-actions">
+                                        —
+                                    </strong>
+
+                                    Completed
+                                </span>
+
+                                <span>
+                                    <strong id="outstanding-actions">
+                                        —
+                                    </strong>
+
+                                    Outstanding
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- SESSION COMPLETION -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <p class="eyebrow">
+                                    COACHING ACTIVITY
+                                </p>
+
+                                <h3>
+                                    Session Completion
+                                </h3>
+                            </div>
+
+                        </div>
+
+                        <div class="report-metric">
+
+                            <div class="report-metric-heading">
+
+                                <span>
+                                    Completion rate
+                                </span>
+
+                                <strong id="session-rate">
+                                    —
+                                </strong>
+
+                            </div>
+
+                            <div class="report-progress-bar">
+
+                                <div
+                                    id="session-rate-bar"
+                                    class="report-progress-fill"
+                                    role="progressbar"
+                                    aria-label="Session completion rate"
+                                    aria-valuemin="0"
+                                    aria-valuemax="100"
+                                    aria-valuenow="0"
+                                    style="width: 0%"
+                                ></div>
+
+                            </div>
+
+                            <div class="report-breakdown">
+
+                                <span>
+                                    <strong id="total-sessions">
+                                        —
+                                    </strong>
+
+                                    Total
+                                </span>
+
+                                <span>
+                                    <strong id="completed-sessions">
+                                        —
+                                    </strong>
+
+                                    Completed
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- PARTICIPANT PROGRESS -->
+
+                <div class="panel" id="programme-progress">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                PARTICIPANT OUTCOMES
+                            </p>
+
+                            <h3>
+                                Programme Progress
+                            </h3>
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="report-progress-container"
+                        class="report-progress-list"
+                        aria-live="polite"
+                    >
+                        <p>
+                            Loading progress...
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- PLATFORM ACTIVITY -->
+
+                <div class="panel" data-roles="Admin, Coach" hidden>
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                PLATFORM ACTIVITY
+                            </p>
+
+                            <h3>
+                                Coaching Resources
+                            </h3>
+                        </div>
+
+                    </div>
+
+                    <div class="report-resource-grid">
+
+                        <div>
+                            <strong id="report-assessments">
+                                —
+                            </strong>
+
+                            <span>
+                                Assessments
+                            </span>
+                        </div>
+
+                        <div>
+                            <strong id="report-responses">
+                                —
+                            </strong>
+
+                            <span>
+                                Assessment Responses
+                            </span>
+                        </div>
+
+                        <div>
+                            <strong id="report-materials">
+                                —
+                            </strong>
+
+                            <span>
+                                Learning Materials
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/terms-guard.js"></script>
+<script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/reports.js"></script>
+
+    <script src="/js/footer.js" defer></script>
+</body>
+
+</html>

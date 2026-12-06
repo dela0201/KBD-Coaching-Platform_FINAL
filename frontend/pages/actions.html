@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>KBD | Actions</title>
+
+<link
+    rel="icon"
+    type="image/png"
+    href="/images/favicon.png?v=2"
+>
+
+    <link
+        rel="stylesheet"
+        href="../CSS/style.css"
+    >
+    <link rel="stylesheet" href="/CSS/footer.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a
+                href="dashboard.html"
+                class="brand"
+                aria-label="KBD Dashboard"
+            >
+                <img
+                    src="../images/kbd-logo.png"
+                    alt="KBD logo"
+                    class="brand-logo"
+                >
+            </a>
+
+            <nav
+                class="navigation"
+                aria-label="Main navigation"
+            >
+                <a
+                    href="dashboard.html"
+                    class="nav-item"
+                >
+                    Dashboard
+                </a>
+
+                <a
+                    href="programmes.html"
+                    class="nav-item"
+                >
+                    Programmes
+                </a>
+
+                <a
+                    href="sessions.html"
+                    class="nav-item"
+                >
+                    Sessions
+                </a>
+
+                <a
+                    href="participants.html"
+                    class="nav-item"
+                >
+                    Participants
+                </a>
+
+<a
+    href="password-requests.html"
+    class="nav-item"
+    data-roles="Admin, Coach"
+    hidden
+>
+    Password Requests
+</a>
+
+                <a
+                    href="actions.html"
+                    class="nav-item active"
+                    aria-current="page"
+                >
+                    Actions
+                </a>
+
+                <a
+                    href="assessments.html"
+                    class="nav-item"
+                >
+                    Assessments
+                </a>
+
+                <a
+                    href="materials.html"
+                    class="nav-item"
+                >
+                    Learning Materials
+                </a>
+
+                <a
+                    href="reports.html"
+                    class="nav-item"
+                >
+                    Reports
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="settings.html"
+                    class="nav-item"
+                >
+                    Settings
+                </a>
+
+                <a
+                    href="#"
+                    class="nav-item"
+                    data-action="logout"
+                >
+                    Logout
+                </a>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">
+                        KBD COACHING PLATFORM
+                    </p>
+
+                    <h1>Actions</h1>
+                </div>
+
+                <div class="user-area">
+
+                    <div
+                        class="user-avatar"
+                        aria-hidden="true"
+                    >
+                        K
+                    </div>
+
+                    <div>
+                        <strong>Loading...</strong>
+                        <span>User</span>
+                    </div>
+                </div>
+
+            </header>
+
+            <section class="dashboard">
+
+                <!-- INTRODUCTION -->
+
+                <div class="welcome">
+
+                    <p class="eyebrow">
+                        COACHING FOLLOW-UP
+                    </p>
+
+                    <h2>Participant Actions</h2>
+
+                    <p>
+                        Assign, monitor and track actions
+                        resulting from coaching sessions.
+                    </p>
+
+                </div>
+
+                <!-- CREATE ACTION FORM -->
+
+                <div
+                    id="action-form-panel"
+                    class="panel action-form-panel hidden"
+                    data-roles="Admin, Coach"
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                CREATE ACTION
+                            </p>
+
+                            <h3>Assign a New Action</h3>
+                        </div>
+
+                        <button
+                            id="close-action-form"
+                            class="secondary-button"
+                            type="button"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                    <form
+                        id="action-form"
+                        enctype="multipart/form-data"
+                    >
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="action-title">
+                                    Action title
+                                </label>
+
+                                <input
+                                    id="action-title"
+                                    name="Title"
+                                    type="text"
+                                    maxlength="200"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="action-programme">
+                                    Programme
+                                </label>
+
+                                <select
+                                    id="action-programme"
+                                    name="ProgrammeID"
+                                    required
+                                >
+                                    <option value="">
+                                        Select a programme
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="action-participant">
+                                    Assign to
+                                </label>
+
+                                <select
+                                    id="action-participant"
+                                    name="AssignedTo"
+                                    required
+                                >
+                                    <option value="">
+                                        Select a participant
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div
+                                class="form-group"
+                                data-roles="Admin"
+                            >
+
+                                <label for="action-coach">
+                                    Assigned by
+                                </label>
+
+                                <select
+                                    id="action-coach"
+                                    name="AssignedBy"
+                                >
+                                    <option value="">
+                                        Select a coach
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="action-date">
+                                    Due date
+                                </label>
+
+                                <input
+                                    id="action-date"
+                                    name="DueDate"
+                                    type="date"
+                                >
+
+                            </div>
+
+                            <div class="form-group form-group-full">
+
+                                <label for="action-description">
+                                    Description
+                                </label>
+
+                                <textarea
+                                    id="action-description"
+                                    name="Description"
+                                    rows="4"
+                                ></textarea>
+
+                            </div>
+
+                            <div class="form-group form-group-full">
+
+                                <label for="action-file-input">
+                                    Attach supporting files
+                                </label>
+
+                                <div
+                                    id="action-file-drop-zone"
+                                    class="file-drop-zone"
+                                    role="button"
+                                    tabindex="0"
+                                    aria-controls="action-file-input"
+                                    aria-describedby="action-file-help"
+                                >
+                                    <strong>
+                                        Drag and drop files here
+                                    </strong>
+
+                                    <span>
+                                        or select files from your device
+                                    </span>
+
+                                    <button
+                                        id="choose-action-files"
+                                        class="secondary-button"
+                                        type="button"
+                                    >
+                                        Choose Files
+                                    </button>
+                                </div>
+
+                                <input
+                                    id="action-file-input"
+                                    class="file-input"
+                                    name="files"
+                                    type="file"
+                                    accept=".pdf,.doc,.docx,.xls,.xlsx,.png,.jpg,.jpeg"
+                                    multiple
+                                >
+
+                                <small
+                                    id="action-file-help"
+                                    class="form-help"
+                                >
+                                    PDF, Word, Excel, PNG and JPG files are accepted. Maximum 10 MB per file.
+                                </small>
+
+                                <div
+                                    id="action-selected-files"
+                                    class="selected-files"
+                                    aria-live="polite"
+                                ></div>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="action-form-message"
+                            class="form-message"
+                            aria-live="polite"
+                        ></div>
+
+                        <button
+                            class="primary-button"
+                            type="submit"
+                        >
+                            Create Action
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- CURRENT ACTIONS -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                ACTION MANAGEMENT
+                            </p>
+
+                            <h3>Current Actions</h3>
+                        </div>
+
+                        <div class="panel-header-controls">
+
+                            <input
+                                id="action-search"
+                                class="action-search"
+                                type="search"
+                                placeholder="Search actions..."
+                                aria-label="Search actions"
+                            >
+
+                            <select
+                                id="action-status-filter"
+                                class="action-filter"
+                                aria-label="Filter actions by status"
+                            >
+                                <option value="All">
+                                    All Statuses
+                                </option>
+
+                                <option value="Pending">
+                                    Pending
+                                </option>
+
+                                <option value="In Progress">
+                                    In Progress
+                                </option>
+
+                                <option value="Completed">
+                                    Completed
+                                </option>
+
+                                <option value="Cancelled">
+                                    Cancelled
+                                </option>
+                            </select>
+
+                            <button
+                                id="show-action-form"
+                                class="primary-button"
+                                type="button"
+                                data-roles="Admin, Coach"
+                            >
+                                + New Action
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <div
+                        id="action-message"
+                        class="form-message"
+                        aria-live="polite"
+                        hidden
+                    ></div>
+
+                    <div
+                        id="actions-container"
+                        class="actions-container"
+                    ></div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- Load shared scripts before the page-specific script -->
+
+    <script src="../js/terms-guard.js"></script>
+<script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/actions.js"></script>
+
+    <script src="/js/footer.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>KBD | Sessions</title>
+
+    <link
+    rel="icon"
+    type="image/png"
+    href="/images/favicon.png?v=2"
+>
+
+    <link
+        rel="stylesheet"
+        href="../CSS/style.css"
+    >
+    <link rel="stylesheet" href="/CSS/footer.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a
+                href="dashboard.html"
+                class="brand"
+                aria-label="KBD Dashboard"
+            >
+                <img
+                    src="../images/kbd-logo.png"
+                    alt="KBD"
+                    class="brand-logo"
+                >
+            </a>
+
+            <nav
+                class="navigation"
+                aria-label="Main navigation"
+            >
+                <a
+                    href="dashboard.html"
+                    class="nav-item"
+                >
+                    Dashboard
+                </a>
+
+                <a
+                    href="programmes.html"
+                    class="nav-item"
+                >
+                    Programmes
+                </a>
+
+                <a
+                    href="sessions.html"
+                    class="nav-item active"
+                    aria-current="page"
+                >
+                    Sessions
+                </a>
+
+                <a
+                    href="participants.html"
+                    class="nav-item"
+                >
+                    Participants
+                </a>
+
+<a
+    href="password-requests.html"
+    class="nav-item"
+    data-roles="Admin, Coach"
+    hidden
+>
+    Password Requests
+</a>
+
+                <a
+                    href="actions.html"
+                    class="nav-item"
+                >
+                    Actions
+                </a>
+
+                <a
+                    href="assessments.html"
+                    class="nav-item"
+                >
+                    Assessments
+                </a>
+
+                <a
+                    href="materials.html"
+                    class="nav-item"
+                >
+                    Learning Materials
+                </a>
+
+                <a
+                    href="reports.html"
+                    class="nav-item"
+                >
+                    Reports
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="settings.html"
+                    class="nav-item"
+                >
+                    Settings
+                </a>
+
+                <a
+                    href="#"
+                    class="nav-item"
+                    data-action="logout"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">
+                        KBD COACHING PLATFORM
+                    </p>
+
+                    <h1>
+                        Sessions
+                    </h1>
+                </div>
+
+                <div class="user-area">
+
+                    <div
+                        class="user-avatar"
+                        aria-hidden="true"
+                    >
+                        D
+                    </div>
+
+                    <div>
+                        <strong>
+                            Dela
+                        </strong>
+
+                        <span>
+                            Coach
+                        </span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="dashboard">
+
+                <!-- INTRODUCTION -->
+
+                <div class="welcome">
+
+                    <p class="eyebrow">
+                        COACHING SCHEDULE
+                    </p>
+
+                    <h2>
+                        Upcoming &amp; Previous Sessions
+                    </h2>
+
+                    <p>
+                        View scheduled coaching sessions,
+                        participants, coaches and session
+                        details.
+                    </p>
+
+                </div>
+
+                <!-- NEW SESSION FORM -->
+
+                <div
+                    id="session-form-panel"
+                    class="panel hidden"
+                    data-roles="Admin, Coach"
+                >
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                SCHEDULE SESSION
+                            </p>
+
+                            <h3>
+                                New Coaching Session
+                            </h3>
+                        </div>
+
+                        <button
+                            id="close-session-form"
+                            class="secondary-button"
+                            type="button"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                    <form id="session-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="session-programme">
+                                    Programme
+                                </label>
+
+                                <select
+                                    id="session-programme"
+                                    name="ProgrammeID"
+                                    required
+                                >
+                                    <option value="">
+                                        Select a programme
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="session-participant">
+                                    Participant
+                                </label>
+
+                                <select
+                                    id="session-participant"
+                                    name="ParticipantID"
+                                    required
+                                >
+                                    <option value="">
+                                        Select a participant
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="session-coach">
+                                    Coach
+                                </label>
+
+                                <select
+                                    id="session-coach"
+                                    name="CoachID"
+                                    required
+                                >
+                                    <option value="">
+                                        Select a coach
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="session-type">
+                                    Session type
+                                </label>
+
+                                <select
+                                    id="session-type"
+                                    name="SessionType"
+                                    required
+                                >
+                                    <option value="Coaching">
+                                        Coaching
+                                    </option>
+
+                                    <option value="Review">
+                                        Progress Review
+                                    </option>
+
+                                    <option value="Assessment">
+                                        Assessment
+                                    </option>
+
+                                    <option value="Group Coaching">
+                                        Group Coaching
+                                    </option>
+
+                                    <option value="Check-in">
+                                        Check-in
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="session-date">
+                                    Session date
+                                </label>
+
+                                <input
+                                    id="session-date"
+                                    name="SessionDate"
+                                    type="date"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="session-status-input">
+                                    Status
+                                </label>
+
+                                <select
+                                    id="session-status-input"
+                                    name="Status"
+                                    required
+                                >
+                                    <option value="Scheduled">
+                                        Scheduled
+                                    </option>
+
+                                    <option value="Completed">
+                                        Completed
+                                    </option>
+
+                                    <option value="Rescheduled">
+                                        Rescheduled
+                                    </option>
+
+                                    <option value="Cancelled">
+                                        Cancelled
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="session-start-time">
+                                    Start time
+                                </label>
+
+                                <input
+                                    id="session-start-time"
+                                    name="StartTime"
+                                    type="time"
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="session-end-time">
+                                    End time
+                                </label>
+
+                                <input
+                                    id="session-end-time"
+                                    name="EndTime"
+                                    type="time"
+                                >
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="session-form-message"
+                            class="form-message"
+                            aria-live="polite"
+                        ></div>
+
+                        <button
+                            class="primary-button"
+                            type="submit"
+                        >
+                            Schedule Session
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- SESSION LIST -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                SESSION CALENDAR
+                            </p>
+
+                            <h3>
+                                Coaching Sessions
+                            </h3>
+                        </div>
+
+                        <button
+                            id="show-session-form"
+                            class="primary-button"
+                            type="button"
+                            data-roles="Admin, Coach"
+                        >
+                            + New Session
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="sessions-container"
+                        class="sessions-container"
+                        aria-live="polite"
+                    >
+                        <p>
+                            Loading sessions...
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- SESSION NOTES -->
+
+                <div
+                    id="session-notes-panel"
+                    class="panel hidden"
+                    data-roles="Admin, Coach"
+                >
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                COACHING RECORD
+                            </p>
+
+                            <h3 id="session-notes-title">
+                                Session Notes
+                            </h3>
+                        </div>
+
+                        <button
+                            id="close-session-notes"
+                            class="secondary-button"
+                            type="button"
+                        >
+                            Close
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="session-notes-container"
+                        class="session-notes-container"
+                        aria-live="polite"
+                    >
+                        <p>
+                            Select a session to view its notes.
+                        </p>
+                    </div>
+
+                    <form
+                        id="session-note-form"
+                        class="session-note-form"
+                    >
+                        <p class="eyebrow">
+                            ADD COACHING NOTE
+                        </p>
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="session-note-coach">
+                                    Coach
+                                </label>
+
+                                <select
+                                    id="session-note-coach"
+                                    name="CoachID"
+                                    required
+                                >
+                                    <option value="">
+                                        Select a coach
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group form-group-full">
+
+                                <label for="session-note-text">
+                                    Session note
+                                </label>
+
+                                <textarea
+                                    id="session-note-text"
+                                    name="Notes"
+                                    rows="5"
+                                    placeholder="Record observations, insights, commitments and follow-up points..."
+                                    required
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="session-note-message"
+                            class="form-message"
+                            aria-live="polite"
+                        ></div>
+
+                        <button
+                            class="primary-button"
+                            type="submit"
+                        >
+                            Save Note
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/terms-guard.js"></script>
+<script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/sessions.js"></script>
+
+    <script src="/js/footer.js" defer></script>
+</body>
+
+</html>

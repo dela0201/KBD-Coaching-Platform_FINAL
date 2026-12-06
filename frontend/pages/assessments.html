@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>KBD | Assessments</title>
+
+<link
+    rel="icon"
+    type="image/png"
+    href="/images/favicon.png?v=2"
+>
+
+    <link
+        rel="stylesheet"
+        href="../CSS/style.css"
+    >
+    <link rel="stylesheet" href="/CSS/footer.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a
+                href="dashboard.html"
+                class="brand"
+                aria-label="KBD Dashboard"
+            >
+                <img
+                    src="../images/kbd-logo.png"
+                    alt="KBD logo"
+                    class="brand-logo"
+                >
+            </a>
+
+            <nav
+                class="navigation"
+                aria-label="Main navigation"
+            >
+                <a
+                    href="dashboard.html"
+                    class="nav-item"
+                >
+                    Dashboard
+                </a>
+
+                <a
+                    href="programmes.html"
+                    class="nav-item"
+                >
+                    Programmes
+                </a>
+
+                <a
+                    href="sessions.html"
+                    class="nav-item"
+                >
+                    Sessions
+                </a>
+
+                <a
+                    href="participants.html"
+                    class="nav-item"
+                >
+                    Participants
+                </a>
+
+                <a
+                    href="password-requests.html"
+                    class="nav-item"
+                    data-roles="Admin, Coach"
+                    hidden
+                >
+                    Password Requests
+                </a>
+
+                <a
+                    href="actions.html"
+                    class="nav-item"
+                >
+                    Actions
+                </a>
+
+                <a
+                    href="assessments.html"
+                    class="nav-item active"
+                    aria-current="page"
+                >
+                    Assessments
+                </a>
+
+                <a
+                    href="materials.html"
+                    class="nav-item"
+                >
+                    Learning Materials
+                </a>
+
+                <a
+                    href="reports.html"
+                    class="nav-item"
+                >
+                    Reports
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="settings.html"
+                    class="nav-item"
+                >
+                    Settings
+                </a>
+
+                <a
+                    href="#"
+                    class="nav-item"
+                    data-action="logout"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">
+                        KBD COACHING PLATFORM
+                    </p>
+
+                    <h1>Assessments</h1>
+                </div>
+
+                <div class="user-area">
+
+                    <div
+                        class="user-avatar"
+                        aria-hidden="true"
+                    >
+                        K
+                    </div>
+
+                    <div>
+                        <strong>Loading...</strong>
+                        <span>User</span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="dashboard">
+
+                <!-- INTRODUCTION -->
+
+                <div class="welcome">
+
+                    <p class="eyebrow">
+                        KNOWING &amp; BEING
+                    </p>
+
+                    <h2>Coaching Assessments</h2>
+
+                    <p>
+                        View assessments designed to capture
+                        insight, reflection and participant
+                        development.
+                    </p>
+
+                </div>
+
+                <!-- CREATE ASSESSMENT -->
+
+                <div
+                    id="assessment-form-panel"
+                    class="panel hidden"
+                    data-roles="Admin, Coach"
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                CREATE ASSESSMENT
+                            </p>
+
+                            <h3>Add a New Assessment</h3>
+                        </div>
+
+                        <button
+                            id="close-assessment-form"
+                            class="secondary-button"
+                            type="button"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                    <form id="assessment-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+
+                                <label for="assessment-name">
+                                    Assessment name
+                                </label>
+
+                                <input
+                                    id="assessment-name"
+                                    name="AssessmentName"
+                                    type="text"
+                                    maxlength="200"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="assessment-programme">
+                                    Programme
+                                </label>
+
+                                <select
+                                    id="assessment-programme"
+                                    name="ProgrammeID"
+                                    required
+                                >
+                                    <option value="">
+                                        Select a programme
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="assessment-type">
+                                    Assessment type
+                                </label>
+
+                                <select
+                                    id="assessment-type"
+                                    name="Type"
+                                >
+                                    <option value="General">
+                                        General
+                                    </option>
+
+                                    <option value="Self-Assessment">
+                                        Self-Assessment
+                                    </option>
+
+                                    <option value="Coach Assessment">
+                                        Coach Assessment
+                                    </option>
+
+                                    <option value="Feedback">
+                                        Feedback
+                                    </option>
+
+                                    <option value="Progress Review">
+                                        Progress Review
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group form-group-full">
+
+                                <label for="assessment-description">
+                                    Description
+                                </label>
+
+                                <textarea
+                                    id="assessment-description"
+                                    name="Description"
+                                    rows="4"
+                                ></textarea>
+
+                            </div>
+
+                            <div class="form-group form-group-full">
+                                <label>
+                                    Assessment documents
+                                </label>
+
+                                <div
+                                    id="assessment-create-drop-zone"
+                                    class="file-drop-zone"
+                                    role="button"
+                                    tabindex="0"
+                                    aria-label="Add assessment documents"
+                                    aria-controls="assessment-create-file-input"
+                                >
+                                    <strong>
+                                        Drag and drop documents here
+                                    </strong>
+
+                                    <span>or</span>
+
+                                    <button
+                                        id="choose-assessment-create-files"
+                                        class="secondary-button"
+                                        type="button"
+                                    >
+                                        Choose Documents
+                                    </button>
+
+                                    <small id="assessment-create-file-help">
+                                        PDF, Word or Excel documents only. Maximum 10 MB per document.
+                                    </small>
+                                </div>
+
+                                <input
+                                    id="assessment-create-file-input"
+                                    class="file-input"
+                                    type="file"
+                                    accept=".pdf,.doc,.docx,.xls,.xlsx"
+                                    aria-describedby="assessment-create-file-help"
+                                    multiple
+                                >
+
+                                <div
+                                    id="assessment-create-selected-files"
+                                    class="selected-files"
+                                    aria-live="polite"
+                                >
+                                    No documents selected.
+                                </div>
+
+                                <div
+                                    id="assessment-create-upload-progress"
+                                    class="upload-progress"
+                                    hidden
+                                >
+                                    <div class="upload-progress-track">
+                                        <div
+                                            id="assessment-create-upload-progress-bar"
+                                            class="upload-progress-bar"
+                                        ></div>
+                                    </div>
+
+                                    <span id="assessment-create-upload-progress-text">
+                                        Preparing documents...
+                                    </span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="assessment-form-message"
+                            class="form-message"
+                            aria-live="polite"
+                        ></div>
+
+                        <button
+                            class="primary-button"
+                            type="submit"
+                        >
+                            Create Assessment
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- RECORD RESPONSE -->
+
+                <div
+                    id="response-form-panel"
+                    class="panel hidden"
+                    data-roles="Admin, Coach, Participant"
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                RECORD RESPONSE
+                            </p>
+
+                            <h3 id="response-form-title">
+                                Add Assessment Response
+                            </h3>
+                        </div>
+
+                        <button
+                            id="close-response-form"
+                            class="secondary-button"
+                            type="button"
+                        >
+                            Cancel
+                        </button>
+
+                    </div>
+
+                    <form id="response-form">
+
+                        <input
+                            id="response-assessment-id"
+                            name="AssessmentID"
+                            type="hidden"
+                        >
+
+                        <div class="form-grid">
+
+                            <div
+                                class="form-group"
+                                data-roles="Admin, Coach"
+                            >
+
+                                <label for="response-participant">
+                                    Participant
+                                </label>
+
+                                <select
+                                    id="response-participant"
+                                    name="UserID"
+                                    required
+                                >
+                                    <option value="">
+                                        Select a participant
+                                    </option>
+                                </select>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="response-score">
+                                    Score out of 10
+                                </label>
+
+                                <input
+                                    id="response-score"
+                                    name="Score"
+                                    type="number"
+                                    min="0"
+                                    max="10"
+                                    step="0.1"
+                                    placeholder="Optional"
+                                >
+
+                            </div>
+
+                            <div class="form-group form-group-full">
+
+                                <label for="response-question">
+                                    Question
+                                </label>
+
+                                <textarea
+                                    id="response-question"
+                                    name="Question"
+                                    rows="3"
+                                    required
+                                ></textarea>
+
+                            </div>
+
+                            <div class="form-group form-group-full">
+
+                                <label for="response-answer">
+                                    Participant answer
+                                </label>
+
+                                <textarea
+                                    id="response-answer"
+                                    name="Answer"
+                                    rows="5"
+                                ></textarea>
+
+                            </div>
+
+                        </div>
+
+                        <div
+                            id="response-form-message"
+                            class="form-message"
+                            aria-live="polite"
+                        ></div>
+
+                        <button
+                            class="primary-button"
+                            type="submit"
+                        >
+                            Save Response
+                        </button>
+
+                    </form>
+
+                </div>
+
+                <!-- ASSESSMENT FILES -->
+
+                <div
+                    id="assessment-files-panel"
+                    class="panel hidden"
+                >
+                    <div class="panel-header">
+                        <div>
+                            <p class="eyebrow">
+                                ASSESSMENT FILES
+                            </p>
+
+                            <h3 id="assessment-files-title">
+                                Assessment Documents
+                            </h3>
+                        </div>
+
+                        <button
+                            id="close-assessment-files"
+                            class="secondary-button"
+                            type="button"
+                        >
+                            Close
+                        </button>
+                    </div>
+
+                    <div
+                        id="assessment-upload-controls"
+                        data-roles="Admin, Coach"
+                    >
+                        <div
+                            id="assessment-drop-zone"
+                            class="file-drop-zone"
+                            role="button"
+                            tabindex="0"
+                            aria-controls="assessment-file-input"
+                            aria-describedby="assessment-file-help"
+                        >
+                            <strong>
+                                Drag and drop documents here
+                            </strong>
+
+                            <span>
+                                or select documents from your device
+                            </span>
+
+                            <button
+                                id="choose-assessment-files"
+                                class="secondary-button"
+                                type="button"
+                            >
+                                Choose Documents
+                            </button>
+                        </div>
+
+                        <input
+                            id="assessment-file-input"
+                            class="file-input"
+                            type="file"
+                            name="Files"
+                            accept=".pdf,.doc,.docx,.xls,.xlsx"
+                            multiple
+                        >
+
+                        <small
+                            id="assessment-file-help"
+                            class="form-help"
+                        >
+                            PDF, Word and Excel documents are accepted. Maximum 10 MB per file.
+                        </small>
+
+                        <div
+                            id="assessment-selected-files"
+                            class="selected-files"
+                            aria-live="polite"
+                        ></div>
+
+                        <div
+                            id="assessment-upload-progress"
+                            class="upload-progress"
+                            hidden
+                        >
+                            <div class="upload-progress-track">
+                                <div
+                                    id="assessment-upload-progress-bar"
+                                    class="upload-progress-bar"
+                                ></div>
+                            </div>
+
+                            <span id="assessment-upload-progress-text">
+                                Uploading...
+                            </span>
+                        </div>
+
+                        <div
+                            id="assessment-upload-message"
+                            class="form-message"
+                            aria-live="polite"
+                        ></div>
+                    </div>
+
+                    <div
+                        id="assessment-files-container"
+                        class="uploaded-files-container"
+                    >
+                        <p>
+                            Select an assessment to view its documents.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- AVAILABLE ASSESSMENTS -->
+
+                <div class="panel">
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                ASSESSMENT MANAGEMENT
+                            </p>
+
+                            <h3>Available Assessments</h3>
+                        </div>
+
+                        <button
+                            id="show-assessment-form"
+                            class="primary-button"
+                            type="button"
+                            data-roles="Admin, Coach"
+                        >
+                            + New Assessment
+                        </button>
+
+                    </div>
+
+                    <div
+                        id="assessments-container"
+                        class="assessments-container"
+                    >
+                        <p>Loading assessments...</p>
+                    </div>
+
+                </div>
+
+                <!-- ASSESSMENT RESPONSES -->
+
+                <div
+                    id="assessment-responses-panel"
+                    class="panel hidden"
+                >
+
+                    <div class="panel-header">
+
+                        <div>
+                            <p class="eyebrow">
+                                PARTICIPANT RESULTS
+                            </p>
+
+                            <h3 id="assessment-responses-title">
+                                Assessment Responses
+                            </h3>
+                        </div>
+
+                        <button
+                            id="close-responses"
+                            class="secondary-button"
+                            type="button"
+                        >
+                            Close
+                        </button>
+
+                    </div>
+
+                    <div id="assessment-responses-container">
+                        <p>
+                            Select an assessment to view responses.
+                        </p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- SHARED SCRIPTS MUST LOAD FIRST -->
+
+    <script src="../js/terms-guard.js"></script>
+<script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/assessments.js"></script>
+
+    <script src="/js/footer.js" defer></script>
+</body>
+
+</html>

@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>KBD | Participants</title>
+
+    <!-- Global styling -->
+    <link rel="stylesheet" href="../css/global.css">
+
+    <!-- Shared components -->
+    <link rel="stylesheet" href="../css/sidebar.css">
+    <link rel="stylesheet" href="../css/navbar.css">
+
+    <!-- Page styling -->
+    <link rel="stylesheet" href="../css/participants.css">
+<link rel="stylesheet" href="../css/integration.css">
+    <link rel="stylesheet" href="/CSS/footer.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        
+<div id="sidebar-container"></div>
+
+
+        <div class="main-content">
+
+            <!-- Navbar -->
+            
+<div id="navbar-container"></div>
+
+
+            <main class="participants-page">
+
+                <!-- Page heading -->
+                <section class="page-heading">
+
+                    <div>
+                        <p class="eyebrow">COACH MANAGEMENT</p>
+                        <h2>Participants</h2>
+                        <p>Manage and monitor your coaching participants.</p>
+                    </div>
+
+                    <button class="primary-button" id="add-participant-btn">
+                        + Add Participant
+                    </button>
+
+                </section>
+
+                <!-- Statistics -->
+                <section class="participant-stats">
+
+                    <div class="participant-stat-card">
+                        <div class="stat-icon">♙</div>
+                        <div>
+                            <p>Total Participants</p>
+                            <h3 id="total-count">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="participant-stat-card">
+                        <div class="stat-icon active-icon">✓</div>
+                        <div>
+                            <p>Active Participants</p>
+                            <h3 id="active-count">0</h3>
+                        </div>
+                    </div>
+
+                    <div class="participant-stat-card">
+                        <div class="stat-icon inactive-icon">–</div>
+                        <div>
+                            <p>Inactive Participants</p>
+                            <h3 id="inactive-count">0</h3>
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- Add participant form -->
+                <section class="form-panel" id="participant-form-panel" hidden>
+
+                    <div class="panel-heading">
+                        <div>
+                            <p class="eyebrow">PARTICIPANT INFORMATION</p>
+                            <h3 id="form-title">Add New Participant</h3>
+                        </div>
+
+                        <button type="button" class="close-button"
+                            id="close-form-btn" aria-label="Close form">
+                            ×
+                        </button>
+                    </div>
+
+                    <form id="participant-form">
+
+                        <div class="form-grid">
+
+                            <div class="form-group"><label for="participant-password">Temporary password</label><input id="participant-password" type="password" minlength="8" maxlength="200" autocomplete="new-password" required><small>Share this password with the participant for their first sign-in.</small></div><div class="form-group">
+                                <label for="first-name">First Name *</label>
+                                <input type="text" id="first-name"
+                                    name="firstName" required
+                                    placeholder="Enter first name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="last-name">Last Name *</label>
+                                <input type="text" id="last-name"
+                                    name="lastName" required
+                                    placeholder="Enter last name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email"
+                                    name="email" required
+                                    placeholder="Enter email address">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone"
+                                    name="phone"
+                                    placeholder="Enter phone number">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="programme">Programme *</label>
+                                <select id="programme" name="programme" required>
+                                    <option value="">Select programme</option>
+                                    <option value="Leadership Development">
+                                        Leadership Development
+                                    </option>
+                                    <option value="Career Development">
+                                        Career Development
+                                    </option>
+                                    <option value="Personal Growth">
+                                        Personal Growth
+                                    </option>
+                                    <option value="Business Coaching">
+                                        Business Coaching
+                                    </option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="status">Programme participation</label>
+                                <select id="status" name="status">
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="goals">Participant Goals</label>
+                                <textarea id="goals" name="goals"
+                                    rows="3"
+                                    placeholder="What does the participant want to achieve?"></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+
+                            <button type="button" class="secondary-button"
+                                id="cancel-form-btn">
+                                Cancel
+                            </button>
+
+                            <button type="submit" class="primary-button"
+                                id="save-participant-btn">
+                                Save Participant
+                            </button>
+
+                        </div>
+
+                        <p id="form-message" class="form-message"
+                            role="status" aria-live="polite"></p>
+
+                    </form>
+
+                </section>
+
+                <!-- Participant list -->
+                <section class="participants-panel">
+
+                    <div class="participants-panel-heading">
+
+                        <div>
+                            <p class="eyebrow">YOUR PEOPLE</p>
+                            <h3>All Participants</h3>
+                        </div>
+
+                        <span id="results-count">0 participants</span>
+
+                    </div>
+
+                    <!-- Search and filters -->
+                    <div class="participant-toolbar">
+
+                        <div class="search-box">
+                            <span>⌕</span>
+                            <input type="search" id="participant-search"
+                                placeholder="Search by name or email...">
+                        </div>
+
+                        <select id="status-filter">
+                            <option value="All">All Statuses</option>
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                        </select>
+
+                    </div>
+
+                    <!-- Table -->
+                    <div class="table-wrapper">
+
+                        <table class="participants-table">
+
+                            <thead>
+                                <tr>
+                                    <th>Participant</th>
+                                    <th>Programme</th>
+                                    <th>Date Added</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="participants-table-body">
+                                <!-- JavaScript renders participants here -->
+                            </tbody>
+
+                        </table>
+
+                        <div class="table-empty-state" id="empty-state" hidden>
+                            <h3>No participants found</h3>
+                            <p>Try changing your search or add a new participant.</p>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <!-- Participant details dialog -->
+                
+
+
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Shared layout -->
+    <script type="module" src="../js/layout.js"></script>
+
+    <!-- Page functionality -->
+    <script type="module" src="../js/page.js"></script>
+
+    <script src="/js/footer.js" defer></script>
+</body>
+</html>

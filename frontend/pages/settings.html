@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>KBD | Settings</title>
+
+    <link
+    rel="icon"
+    type="image/png"
+    href="/images/favicon.png?v=2"
+>
+
+    <link
+        rel="stylesheet"
+        href="../CSS/style.css"
+    >
+    <link rel="stylesheet" href="/CSS/footer.css">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <a
+                href="dashboard.html"
+                class="brand"
+                aria-label="KBD Dashboard"
+            >
+                <img
+                    src="../images/kbd-logo.png"
+                    alt="KBD"
+                    class="brand-logo"
+                >
+            </a>
+
+            <nav
+                class="navigation"
+                aria-label="Main navigation"
+            >
+                <a
+                    href="dashboard.html"
+                    class="nav-item"
+                >
+                    Dashboard
+                </a>
+
+                <a
+                    href="programmes.html"
+                    class="nav-item"
+                >
+                    Programmes
+                </a>
+
+                <a
+                    href="sessions.html"
+                    class="nav-item"
+                >
+                    Sessions
+                </a>
+
+                <a
+                    href="participants.html"
+                    class="nav-item"
+                >
+                    Participants
+                </a>
+
+<a
+    href="password-requests.html"
+    class="nav-item"
+    data-roles="Admin, Coach"
+    hidden
+>
+    Password Requests
+</a>
+
+                <a
+                    href="actions.html"
+                    class="nav-item"
+                >
+                    Actions
+                </a>
+
+                <a
+                    href="assessments.html"
+                    class="nav-item"
+                >
+                    Assessments
+                </a>
+
+                <a
+                    href="materials.html"
+                    class="nav-item"
+                >
+                    Learning Materials
+                </a>
+
+                <a
+                    href="reports.html"
+                    class="nav-item"
+                >
+                    Reports
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a
+                    href="settings.html"
+                    class="nav-item active"
+                    aria-current="page"
+                >
+                    Settings
+                </a>
+
+                <a
+                    href="#"
+                    class="nav-item"
+                    data-action="logout"
+                >
+                    Logout
+                </a>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="eyebrow">
+                        KBD COACHING PLATFORM
+                    </p>
+
+                    <h1>
+                        Settings
+                    </h1>
+                </div>
+
+                <div class="user-area">
+
+                    <div
+                        class="user-avatar"
+                        aria-hidden="true"
+                    >
+                        D
+                    </div>
+
+                    <div>
+                        <strong>
+                            Dela
+                        </strong>
+
+                        <span>
+                            Coach
+                        </span>
+                    </div>
+
+                </div>
+
+            </header>
+
+            <section class="dashboard">
+
+                <!-- INTRODUCTION -->
+
+                <div class="welcome">
+
+                    <p class="eyebrow">
+                        ACCOUNT MANAGEMENT
+                    </p>
+
+                    <h2>
+                        Your Account
+                    </h2>
+
+                    <p>
+                        Update your personal details and
+                        manage the security of your KBD
+                        Coaching Platform account.
+                    </p>
+
+                </div>
+
+                <div class="profile-grid">
+
+                    <!-- PROFILE SETTINGS -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <p class="eyebrow">
+                                    PERSONAL INFORMATION
+                                </p>
+
+                                <h3>
+                                    Profile Details
+                                </h3>
+                            </div>
+
+                        </div>
+
+                        <form id="profile-settings-form">
+
+                            <div class="form-grid">
+
+                                <div class="form-group">
+
+                                    <label for="settings-first-name">
+                                        First name
+                                    </label>
+
+                                    <input
+                                        id="settings-first-name"
+                                        name="FirstName"
+                                        type="text"
+                                        autocomplete="given-name"
+                                        required
+                                    >
+
+                                </div>
+
+                                <div class="form-group">
+
+                                    <label for="settings-last-name">
+                                        Last name
+                                    </label>
+
+                                    <input
+                                        id="settings-last-name"
+                                        name="LastName"
+                                        type="text"
+                                        autocomplete="family-name"
+                                        required
+                                    >
+
+                                </div>
+
+                                <div class="form-group form-group-full">
+
+                                    <label for="settings-email">
+                                        Email address
+                                    </label>
+
+                                    <input
+                                        id="settings-email"
+                                        name="Email"
+                                        type="email"
+                                        autocomplete="email"
+                                        required
+                                    >
+
+                                </div>
+
+                                <div class="form-group form-group-full">
+
+                                    <label for="settings-role">
+                                        Account role
+                                    </label>
+
+                                    <input
+                                        id="settings-role"
+                                        name="Role"
+                                        type="text"
+                                        disabled
+                                    >
+
+                                    <small class="form-help">
+                                        Your role can only be changed by an administrator.
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+                            <div
+                                id="profile-settings-message"
+                                class="form-message"
+                                aria-live="polite"
+                            ></div>
+
+                            <button
+                                id="save-profile-button"
+                                class="primary-button"
+                                type="submit"
+                            >
+                                Save Profile
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                    <!-- PASSWORD SETTINGS -->
+
+                    <div class="panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <p class="eyebrow">
+                                    ACCOUNT SECURITY
+                                </p>
+
+                                <h3>
+                                    Change Password
+                                </h3>
+                            </div>
+
+                        </div>
+
+                        <form id="password-settings-form">
+
+                            <div class="form-group">
+
+                                <label for="current-password">
+                                    Current password
+                                </label>
+
+                                <input
+                                    id="current-password"
+                                    name="CurrentPassword"
+                                    type="password"
+                                    autocomplete="current-password"
+                                    required
+                                >
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="new-password">
+                                    New password
+                                </label>
+
+                                <input
+                                    id="new-password"
+                                    name="NewPassword"
+                                    type="password"
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    required
+                                >
+
+                                <small class="form-help">
+                                    Use at least 8 characters.
+                                </small>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label for="confirm-password">
+                                    Confirm new password
+                                </label>
+
+                                <input
+                                    id="confirm-password"
+                                    name="ConfirmPassword"
+                                    type="password"
+                                    minlength="8"
+                                    autocomplete="new-password"
+                                    required
+                                >
+
+                            </div>
+
+                            <div
+                                id="password-settings-message"
+                                class="form-message"
+                                aria-live="polite"
+                            ></div>
+
+                            <button
+                                id="change-password-button"
+                                class="primary-button"
+                                type="submit"
+                            >
+                                Change Password
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+<section
+    class="panel danger-zone"
+    data-roles="Coach,Participant,Corporate"
+>
+    <div class="panel-header">
+        <div>
+            <p class="eyebrow">
+                ACCOUNT
+            </p>
+
+            <h3>
+                Close Account
+            </h3>
+        </div>
+    </div>
+
+    <p>
+        Request closure of your KBD account.
+        You will be signed out immediately.
+        An administrator can review the request
+        before permanent deletion.
+    </p>
+
+    <div
+        id="account-closure-message"
+        class="form-message"
+        aria-live="polite"
+    ></div>
+
+    <button
+        id="request-account-closure"
+        class="danger-button"
+        type="button"
+    >
+        Request Account Closure
+    </button>
+</section>
+
+            </section>
+
+            <section
+    class="panel"
+    data-roles="Admin"
+>
+    <div class="panel-header">
+        <div>
+            <p class="eyebrow">
+                ADMINISTRATION
+            </p>
+
+            <h3>
+                Account Closure Requests
+            </h3>
+        </div>
+    </div>
+
+    <p>
+        Review requests from users who want
+        to close their KBD accounts.
+    </p>
+
+    <div
+        id="account-closure-requests"
+        class="account-closure-requests"
+    >
+        <p>
+            Loading requests...
+        </p>
+    </div>
+</section>
+
+        </main>
+
+    </div>
+
+    <script src="../js/terms-guard.js"></script>
+<script src="../js/auth.js"></script>
+    <script src="../js/ui.js"></script>
+    <script src="../js/settings.js"></script>
+
+    <script src="/js/footer.js" defer></script>
+</body>
+
+</html>
