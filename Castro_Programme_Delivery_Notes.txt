@@ -1,0 +1,136 @@
+KBD Coaching Platform - Fixed code notes
+========================================
+Task: Castro - Programmes, assignments, sessions and programme documents
+Scope: Programme management and coaching-session delivery on the backend,
+using the existing backend and database relationships.
+
+Files changed
+-------------
+backend/server.js
+  - Existing routes repaired (session clash check, programme status
+    rules, archived-programme uploads).
+  - New section "// PROGRAMME DELIVERY", placed just before the
+    final "/api" not-found handler.
+database/schema.sql
+  - New ProgrammeLinks table and index. The server also creates this
+    table on start-up if it is missing, so existing databases do not
+    need a manual migration.
+
+Backups of the originals are kept next to them and are ignored by Git:
+  backend/server.js.backup-before-programme-delivery
+  database/schema.sql.backup-before-programme-delivery
+
+No frontend files, colours or file names were changed.
+
+
+Bugs fixed
+----------
+1. Overlapping sessions could be booked.
+   POST /api/sessions only refused an exact duplicate start time. It now
+   refuses any session that overlaps an existing session for the same
+   Coach OR the same Participant (409 "...overlaps this time.").
+   Back-to-back sessions (11:00 ends, 11:00 starts) are still allowed.
+
+2. Documents could be uploaded to an archived programme.
+   Uploads to an archived programme now return 400
+   "Documents cannot be added to an archived programme."
+
+3. Programme status could jump to any value.
+   PUT /api/programmes/:id/status now follows fixed transitions:
+     Draft     -> Active, Archived
+     Active    -> Completed, Archived
+     Completed -> Active (reopen), Archived
+     Archived  -> Draft (Admin only)
+   Setting the same status again, or a transition that is not listed,
+   returns 409 with the allowed statuses. Existing rule kept: a Coach
+   cannot archive a programme or reopen an archived one.
+
+
+New and completed features
+--------------------------
+Programmes
+  GET  /api/programmes/:id          View one programme (Admin, assigned
+                                    Coach, enrolled Participant).
+  PUT  /api/programmes/:id          Edit name, description, dates
+                                    (Admin or assigned Coach). Checks for
+                                    empty names, invalid dates and an end
+                                    date before the start date. Archived
+                                    programmes cannot be edited.
+
+Coach assignments
+  GET    /api/programmes/:id/coaches           List coaches (Admin, Coach).
+  POST   /api/programmes/:id/coaches           Assign a Coach (Admin only).
+  DELETE /api/programmes/:id/coaches/:userId   Remove a Coach (Admin only).
+         Refused with 409 while that Coach still has upcoming sessions
+         in the programme.
+
+Participant enrolment
+  GET /api/programmes/:id/participants          List enrolled participants.
+  PUT /api/programmes/:id/participants/:userId  Status: Active, Completed
+                                                or Withdrawn.
+  A withdrawn participant loses access to the programme. Duplicate
+  enrolment returns 409. Note: participants may already be enrolled
+  automatically when a programme is created (auto-enrol feature), so a
+  manual enrol can correctly return 409 "already assigned".
+
+Sessions
+  GET /api/sessions/:id              View one session (Admin, the session's
+                                     Coach or Participant). No notes are
+                                     included for Participants.
+  PUT /api/sessions/:id              Reschedule. Sets Status to
+                                     "Rescheduled". Cannot be moved into the
+                                     past or onto an overlapping time.
+  PUT /api/sessions/:id/attendance   Body: { "Attendance": "Attended" | "Missed" }
+                                     Only on or after the session date.
+                                     Attended -> Status "Completed".
+                                     Missed   -> recorded through the Coach
+                                     workspace (coachWorkspace.js) so both
+                                     screens agree.
+
+Private session notes
+  Visible only to the session's Coach and Admins.
+  PUT    /api/session-notes/:id   Edit a note (author Coach or Admin).
+  DELETE /api/session-notes/:id   Delete a note (author Coach or Admin).
+  Participants and other Coaches get 403/404.
+
+Programme documents (checked)
+  Allowed types: PDF, DOC, DOCX, XLS, XLSX, JPG, JPEG, PNG.
+  Maximum size: 10 MB (413). Wrong type: 415. No file: 400.
+  Only the Admin, assigned Coaches and enrolled Participants can list
+  or download. Participants cannot delete. A file missing on disk
+  returns 404. The original file name is kept on download.
+
+Programme links (new)
+  GET    /api/programmes/:id/links   View links (anyone with access).
+  POST   /api/programmes/:id/links   Add a link (Admin or assigned Coach).
+                                     Body: { Title, URL, Description }
+  DELETE /api/programme-links/:id    Delete a link (Admin or assigned Coach).
+  Only http:// and https:// links are accepted (javascript: and others
+  are refused). Title is required, up to 200 characters.
+
+All changes are written to the audit log.
+
+
+Testing
+-------
+Tested on the development PC with the real sqlite3 package (Node v25.8.2),
+using a temporary database on port 5055 so real data was not touched.
+
+  Baseline checks (programmes, sessions, notes, documents)   27 / 27 passed
+  New programme-delivery checks                              94 / 94 passed
+  Programme document checks                                  11 / 11 passed
+  Project tests: api-smoke + role-access                     4 passed, 1 skipped
+  Project test:  fresh-database                              1 / 1 passed
+  Project test:  coach-workspace                             1 / 1 passed
+
+To run the tests again: double-click .kbd-test\run-tests.bat
+(the .kbd-test folder is local only and is ignored by Git).
+
+
+Still to do
+-----------
+- Commit and push these changes to the team repository.
+- Agree shared file handling with Team Member 3 (upload folder, allowed
+  types and size limit are in server.js near "permittedUploads").
+- Connect the frontend to the new routes: programme links, attendance,
+  editing/deleting notes, coach assignment and participant withdrawal.
